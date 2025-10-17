@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta name="theme-color" content="#26c6da"/>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+    <meta http-equiv="Pragma" content="no-cache"/>
+    <meta http-equiv="Expires" content="0"/>
+
+    <title>Calculadora Mágica Pro</title>
+
+    <!-- Librerías optimizadas para móvil -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode/minified/html5-qrcode.min.js"></script>
+
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <!-- Header móvil optimizado -->
+    <header class="mobile-header">
+        <div class="header-content">
+            <h1 class="app-title">Calculadora Mágica Pro</h1>
+            <div class="header-actions">
+                <button class="icon-btn" onclick="toggleMenu()">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menú lateral móvil -->
+    <div id="sideMenu" class="side-menu">
+        <div class="menu-header">
+            <h3>Menú Principal</h3>
+            <button class="close-menu" onclick="toggleMenu()">×</button>
+        </div>
+        <nav class="menu-nav">
+            <a href="#calculator" onclick="toggleMenu()">📊 Calculadora</a>
+            <a href="#inventory" onclick="toggleMenu()">📦 Inventario</a>
+            <a href="#sales" onclick="toggleMenu()">🛒 Ventas</a>
+            <a href="#reports" onclick="toggleMenu()">📈 Reportes</a>
+            <a href="#settings" onclick="toggleMenu()">⚙️ Configuración</a>
+        </nav>
+    </div>
+
+    <!-- Overlay para menú -->
+    <div id="menuOverlay" class="menu-overlay" onclick="toggleMenu()"></div>
+
+    <!-- Copyright optimizado para móvil -->
+    <div class="copyright-icon-mobile" onclick="toggleCopyrightNotice()">©</div>
+    <div class="copyright-notice-mobile" id="copyrightNotice">
+        <button class="close-btn" onclick="toggleCopyrightNotice()">×</button>
+        <strong>ADVERTENCIA:</strong> Este sistema está protegido por derechos de autor.
+        <strong>No revendas tu código de acceso</strong> o será bloqueado y perderás tu dinero.
+    </div>
+
+    <!-- Navegación por pestañas móvil -->
+    <div class="mobile-tabs">
+        <button class="tab-btn active" data-tab="calculator">📊</button>
+        <button class="tab-btn" data-tab="inventory">📦</button>
+        <button class="tab-btn" data-tab="sales">🛒</button>
+        <button class="tab-btn" data-tab="reports">📈</button>
+    </div>
+
+    <!-- Contenido principal con pestañas -->
+    <main class="main-content">
+        <!-- Pestaña Calculadora -->
+        <section id="calculator" class="tab-content active">
+            <div class="calculator-card">
+                <h2 class="section-title">Calculadora de Precios</h2>
+                
+                <!-- Configuración rápida -->
+                <div class="quick-config">
+                    <div class="config-item">
+                        <label>🏪 Nombre del Establecimiento</label>
+                        <input type="text" id="nombreEstablecimiento" placeholder="Ej: Tienda La Bendición" />
+                    </div>
+                    <div class="config-item">
+                        <label>💰 Tasa BCV</label>
+                        <input type="number" id="tasaBCV" placeholder="Tasa BCV" required />
+                    </div>
+                    <button class="save-config-btn" onclick="guardarConfiguracion()">💾 Guardar Config</button>
+                </div>
+
+                <!-- Formulario de producto -->
+                <div class="product-form">
+                    <h3>➕ Agregar Producto</h3>
+                    
+                    <div class="form-group">
+                        <input type="text" id="producto" placeholder="📝 Nombre del producto" required />
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" id="codigoBarras" placeholder="📋 Código de barras" />
+                        </div>
+                        <button class="scan-btn" onclick="iniciarEscaneo()">📷 Escanear</button>
+                    </div>
+
+                    <div class="form-group">
+                        <select id="descripcion" required>
+                            <option value="">📂 Selecciona categoría</option>
+                            <option value="viveres">🛒 Víveres</option>
+                            <option value="bebidas">🥤 Bebidas</option>
+                            <option value="licores">🍷 Licores</option>
+                            <option value="enlatados">🥫 Enlatados</option>
+                            <option value="plasticos">🧴 Plásticos</option>
+                            <option value="papeleria">📝 Papelería</option>
+                            <option value="lacteos">🥛 Lácteos</option>
+                            <option value="ferreteria">🔧 Ferretería</option>
+                            <option value="agropecuaria">🚜 Agropecuaria</option>
+                            <option value="frigorifico">❄️ Frigorífico</option>
+                            <option value="pescaderia">🐟 Pescadería</option>
+                            <option value="repuesto">🔩 Repuesto</option>
+                            <option value="confiteria">🍬 Confitería</option>
+                            <option value="ropa">👕 Ropa</option>
+                            <option value="calzados">👟 Calzados</option>
+                            <option value="charcuteria">🥓 Charcutería</option>
+                            <option value="carnes">🥩 Carnes</option>
+                            <option value="aseo_personal">🧴 Aseo Personal</option>
+                            <option value="limpieza">🧽 Limpieza</option>
+                            <option value="verduras">🥦 Verduras</option>
+                            <option value="frutas">🍎 Frutas</option>
+                            <option value="hortalizas">🥕 Hortalizas</option>
+                            <option value="aliños">🧂 Aliños</option>
+                            <option value="otros">📦 Otros</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="number" id="costo" placeholder="💵 Costo ($)" required />
+                        </div>
+                        <div class="form-group">
+                            <input type="number" id="ganancia" placeholder="📈 Ganancia %" required />
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="number" id="unidadesPorCaja" placeholder="📦 Unid. por caja" required />
+                        </div>
+                        <div class="form-group">
+                            <input type="number" id="unidadesExistentes" placeholder="🔢 Existencias" required />
+                        </div>
+                    </div>
+
+                    <button class="calculate-btn" onclick="calcularPrecioVenta()">🧮 Calcular Precio</button>
+                    
+                    <div class="price-result" id="precioUnitario">
+                        💰 Precio unitario: 
+                    </div>
+
+                    <button class="save-product-btn" onclick="guardarProducto()">💾 Guardar Producto</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pestaña Inventario -->
+        <section id="inventory" class="tab-content">
+            <div class="inventory-card">
+                <h2 class="section-title">📦 Gestión de Inventario</h2>
+                
+                <!-- Búsqueda rápida -->
+                <div class="search-container">
+                    <input type="text" id="buscar" placeholder="🔍 Buscar producto..." />
+                    <button class="search-btn" onclick="buscarProducto()">Buscar</button>
+                </div>
+
+                <!-- Lista de productos optimizada para móvil -->
+                <div class="products-list" id="productsListContainer">
+                    <!-- Los productos se cargan dinámicamente aquí -->
+                </div>
+
+                <!-- Acciones de inventario -->
+                <div class="inventory-actions">
+                    <button class="action-btn backup" onclick="descargarBackup()">💾 Respaldo</button>
+                    <button class="action-btn restore" onclick="document.getElementById('fileInput').click()">📥 Restaurar</button>
+                    <input type="file" id="fileInput" accept=".json" style="display: none" onchange="cargarBackup(this.files)" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Pestaña Ventas -->
+        <section id="sales" class="tab-content">
+            <div class="sales-card">
+                <h2 class="section-title">🛒 Punto de Venta</h2>
+                
+                <!-- Escáner revolucionario -->
+                <div class="scanner-section">
+                    <div class="scanner-header">
+                        <h3>📷 Escáner Inteligente</h3>
+                        <button class="scanner-toggle" onclick="toggleScanner()">🎥 Activar Cámara</button>
+                    </div>
+                    
+                    <div id="scannerContainer" class="scanner-container" style="display: none;">
+                        <div id="qr-reader" class="qr-reader"></div>
+                        <button class="scanner-close" onclick="toggleScanner()">❌ Cerrar</button>
+                    </div>
+
+                    <div class="manual-input">
+                        <input type="text" id="codigoBarrasInput" placeholder="🔍 Escanear código o buscar producto..." />
+                        <button class="add-btn" onclick="agregarPorCodigoBarras()">➕ Agregar</button>
+                    </div>
+
+                    <div id="sugerencias" class="sugerencias-lista"></div>
+                </div>
+
+                <!-- Carrito de ventas optimizado -->
+                <div class="cart-section">
+                    <div class="cart-header">
+                        <h3>🛒 Carrito de Ventas</h3>
+                        <div class="cart-totals">
+                            <div class="total-item" id="totalCarritoBs">Total: Bs 0,00</div>
+                            <div class="total-item" id="totalCarritoDolares">Total: $ 0,00</div>
+                        </div>
+                    </div>
+
+                    <div class="cart-items" id="carritoBody">
+                        <!-- Los items del carrito se cargan aquí -->
+                    </div>
+
+                    <div class="cart-actions">
+                        <button class="checkout-btn" onclick="finalizarVenta()">💳 Finalizar Venta</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pestaña Reportes -->
+        <section id="reports" class="tab-content">
+            <div class="reports-card">
+                <h2 class="section-title">📈 Reportes y Análisis</h2>
+                
+                <div class="reports-grid">
+                    <button class="report-btn" onclick="generarReporteDiario()">
+                        <span class="icon">📊</span>
+                        <span>Reporte Diario</span>
+                    </button>
+                    
+                    <button class="report-btn" onclick="mostrarListaCostos()">
+                        <span class="icon">💰</span>
+                        <span>Lista de Costos</span>
+                    </button>
+                    
+                    <button class="report-btn" onclick="mostrarOpcionesPDF()">
+                        <span class="icon">📄</span>
+                        <span>PDF por Categoría</span>
+                    </button>
+                    
+                    <button class="report-btn" onclick="generarEtiquetasAnaqueles()">
+                        <span class="icon">🏷️</span>
+                        <span>Etiquetas Anaqueles</span>
+                    </button>
+                </div>
+
+                <!-- Lista de costos -->
+                <div id="listaCostosContainer" class="costos-container" style="display: none;">
+                    <div class="costos-header">
+                        <h3>📋 Lista de Costos</h3>
+                        <input type="text" id="buscarCostos" placeholder="🔍 Buscar en costos..." oninput="filtrarListaCostos()" />
+                        <button class="pdf-btn" onclick="generarPDFCostos()">📄 PDF</button>
+                    </div>
+                    <ul id="listaCostos" class="costos-list"></ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de métodos de pago optimizado -->
+    <div id="modalPago" class="modal mobile-modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModalPago()">×</span>
+            <h3>💳 Método de Pago</h3>
+
+            <div class="resumen-venta">
+                <h4>Resumen de Venta</h4>
+                <p id="resumenTotalBs">Total: Bs 0,00</p>
+                <p id="resumenTotalDolares">Total: $ 0,00</p>
+            </div>
+
+            <div class="metodos-pago-grid">
+                <button class="pago-btn" onclick="seleccionarMetodoPago('efectivo_bs')">
+                    <span>💵</span>
+                    <span>Efectivo Bs</span>
+                </button>
+                <button class="pago-btn" onclick="seleccionarMetodoPago('efectivo_dolares')">
+                    <span>💲</span>
+                    <span>Efectivo $</span>
+                </button>
+                <button class="pago-btn" onclick="seleccionarMetodoPago('punto')">
+                    <span>💳</span>
+                    <span>Punto</span>
+                </button>
+                <button class="pago-btn" onclick="seleccionarMetodoPago('pago_movil')">
+                    <span>📱</span>
+                    <span>Pago Móvil</span>
+                </button>
+                <button class="pago-btn" onclick="seleccionarMetodoPago('biopago')">
+                    <span>🏦</span>
+                    <span>Biopago</span>
+                </button>
+            </div>
+
+            <div id="detallesPago" class="detalles-pago" style="display: none;">
+                <h4>Detalles del Pago</h4>
+                <div id="camposPago"></div>
+                <div class="modal-actions">
+                    <button class="confirm-btn" onclick="confirmarMetodoPago()">✅ Confirmar</button>
+                    <button class="cancel-btn" onclick="cancelarPago()">❌ Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de categorías optimizado -->
+    <div id="modalCategorias" class="modal mobile-modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModalCategorias()">×</span>
+            <h3>📂 Generar PDF por Categoría</h3>
+            <div class="categorias-grid">
+                <button onclick="generarPDFPorCategoria('todos')" class="categoria-btn">📦 TODOS</button>
+                <button onclick="generarPDFPorCategoria('viveres')" class="categoria-btn">🛒 VÍVERES</button>
+                <button onclick="generarPDFPorCategoria('bebidas')" class="categoria-btn">🥤 BEBIDAS</button>
+                <button onclick="generarPDFPorCategoria('licores')" class="categoria-btn">🍷 LICORES</button>
+                <button onclick="generarPDFPorCategoria('enlatados')" class="categoria-btn">🥫 ENLATADOS</button>
+                <button onclick="generarPDFPorCategoria('plasticos')" class="categoria-btn">🧴 PLÁSTICOS</button>
+                <button onclick="generarPDFPorCategoria('papeleria')" class="categoria-btn">📝 PAPELERÍA</button>
+                <button onclick="generarPDFPorCategoria('lacteos')" class="categoria-btn">🥛 LÁCTEOS</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de etiquetas optimizado -->
+    <div id="modalEtiquetas" class="modal mobile-modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModalEtiquetas()">×</span>
+            <h3>🏷️ Generar Etiquetas</h3>
+            <div class="categorias-grid">
+                <button onclick="generarEtiquetasPorCategoria('todos')" class="categoria-btn">📦 TODOS</button>
+                <button onclick="generarEtiquetasPorCategoria('viveres')" class="categoria-btn">🛒 VÍVERES</button>
+                <button onclick="generarEtiquetasPorCategoria('bebidas')" class="categoria-btn">🥤 BEBIDAS</button>
+                <button onclick="generarEtiquetasPorCategoria('licores')" class="categoria-btn">🍷 LICORES</button>
+                <button onclick="generarEtiquetasPorCategoria('enlatados')" class="categoria-btn">🥫 ENLATADOS</button>
+                <button onclick="generarEtiquetasPorCategoria('plasticos')" class="categoria-btn">🧴 PLÁSTICOS</button>
+                <button onclick="generarEtiquetasPorCategoria('papeleria')" class="categoria-btn">📝 PAPELERÍA</button>
+                <button onclick="generarEtiquetasPorCategoria('lacteos')" class="categoria-btn">🥛 LÁCTEOS</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast notifications optimizadas -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Botón flotante de acciones rápidas -->
+    <div class="floating-actions">
+        <button class="fab" onclick="toggleFAB()">⚡</button>
+        <div class="fab-actions">
+            <button class="fab-action" onclick="iniciarEscaneo()">📷</button>
+            <button class="fab-action" onclick="generarReporteDiario()">📊</button>
+            <button class="fab-action" onclick="descargarBackup()">💾</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
